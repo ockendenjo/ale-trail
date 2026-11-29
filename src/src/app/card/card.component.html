@@ -13,7 +13,7 @@
                 <div>Stasher needed</div>
             </div>
 
-            <div class="date-container">{{ getDay(card) }} {{ getMonth(card) }}</div>
+            <div class="date-container">{{ card.date | date: "EEE d MMM" }}</div>
         </div>
     } @else {
         <div
@@ -40,12 +40,12 @@
 
             <div class="central-container flex flex-col justify-center items-center">
                 <div class="sm:text-8xl text-6xl">
-                    {{ getDay(card) }}
+                    {{ card.date | date: "d" }}
                 </div>
             </div>
 
             <img [src]="card.displayImage" alt="Day image" />
-            <div class="date-container">{{ getDay(card) }} {{ getMonth(card) }}</div>
+            <div class="date-container">{{ card.date | date: "EEE d MMM" }}</div>
         </div>
     }
 } @else {
@@ -55,6 +55,6 @@
         [attr.data-testid]="card.date"
     >
         <img [src]="card.image" alt="Day image" />
-        <div class="date-container">{{ getDay(card) }} {{ getMonth(card) }}</div>
+        <div class="date-container">{{ card.date | date: "EEE d MMM" }}</div>
     </div>
 }
