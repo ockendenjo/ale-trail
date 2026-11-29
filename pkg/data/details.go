@@ -13,6 +13,8 @@ type Details struct {
 	W3W         string  `json:"w3w"`
 }
 
+const textAreaMaxLen = 500
+
 func (d *Details) Validate() error {
 	if d.Lat > 90 || d.Lat < -90 {
 		return errors.New("invalid latitude value")
@@ -29,10 +31,10 @@ func (d *Details) Validate() error {
 	if d.Description == "" {
 		return errors.New("missing description value")
 	}
-	if len(d.Description) > 200 {
+	if len(d.Description) > textAreaMaxLen {
 		return errors.New("description too long")
 	}
-	if len(d.Contents) > 200 {
+	if len(d.Contents) > textAreaMaxLen {
 		return errors.New("content too long")
 	}
 	return nil
