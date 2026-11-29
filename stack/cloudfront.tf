@@ -59,7 +59,7 @@ resource "aws_cloudfront_response_headers_policy" "robots" {
 }
 
 resource "aws_cloudfront_response_headers_policy" "no_cache" {
-  name = "bogale-no-cache-${var.env}"
+  name = "ale-trail-no-cache-${var.env}"
 
   custom_headers_config {
     items {
