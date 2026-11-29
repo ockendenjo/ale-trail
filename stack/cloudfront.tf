@@ -58,23 +58,6 @@ resource "aws_cloudfront_response_headers_policy" "robots" {
   }
 }
 
-resource "aws_cloudfront_response_headers_policy" "index_html" {
-  name = "ale-trail-index-html-${var.env}"
-
-  custom_headers_config {
-    items {
-      header   = "X-Robots-Tag"
-      value    = "noindex, nofollow, noarchive, nosnippet"
-      override = true
-    }
-    items {
-      header   = "Cache-Control"
-      value    = "no-cache, max-age=0, must-revalidate"
-      override = true
-    }
-  }
-}
-
 resource "aws_cloudfront_response_headers_policy" "no_cache" {
   name = "bogale-no-cache-${var.env}"
 
