@@ -18,6 +18,7 @@ export class LocationPage implements OnInit {
     public date: string = "";
     private key: string = "";
     public pg = signal<LocationPageState>({state: "LOADING"});
+    public textareaMaxLen = 500;
 
     public form: FormGroup;
     public coords = "";
@@ -36,8 +37,8 @@ export class LocationPage implements OnInit {
             lat: [undefined, Validators.required],
             lon: [undefined, [Validators.required]],
             w3w: ["", [Validators.required]],
-            description: ["", [Validators.required, Validators.maxLength(200)]],
-            contents: ["", [Validators.maxLength(200)]],
+            description: ["", [Validators.required, Validators.maxLength(this.textareaMaxLen)]],
+            contents: ["", [Validators.maxLength(this.textareaMaxLen)]],
         });
     }
 
