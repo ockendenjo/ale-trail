@@ -1,14 +1,12 @@
 import {Component, OnInit, signal} from "@angular/core";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
-import {NgClass} from "@angular/common";
 import {PageState} from "../page-state";
-import {LiveStash} from "../live-stash/live-stash";
 import {PreviousLocations} from "../stash-service/types";
 import {StashService} from "../stash-service/stash.service";
 import {MultiStashMap} from "../multi-stash-map/multi-stash-map";
 
 @Component({
-    imports: [FormsModule, ReactiveFormsModule, NgClass, LiveStash, MultiStashMap],
+    imports: [FormsModule, ReactiveFormsModule, MultiStashMap],
     selector: "app-location-page",
     styleUrl: "./previous-locations-page.component.css",
     templateUrl: "./previous-locations-page.component.html",
