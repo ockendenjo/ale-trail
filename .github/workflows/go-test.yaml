@@ -37,7 +37,11 @@ jobs:
             go-testing-
 
       - name: Install tparse
-        run: go install github.com/mfridman/tparse@ba2512e7be150bfcbd6f6220d517d3741f8f2f75 # v0.18.0
+        run: |
+          wget -nv https://github.com/mfridman/tparse/releases/download/v0.20.0/tparse_linux_x86_64
+          echo "a4a9450551d9a21a03e4046bbcbd09e16a7a52ccbe9c9331fec2ff930caed3da  tparse_linux_x86_64" | sha256sum --check
+          chmod +x tparse_linux_x86_64
+          mv tparse_linux_x86_64 "$(go env GOBIN)/tparse"
 
       - name: Run tests
         env:
