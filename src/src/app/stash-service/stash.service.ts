@@ -1,5 +1,5 @@
 import {Injectable} from "@angular/core";
-import {FullStash, PreviousLocations, Stasher, StasherResponse, StashList, UIShortStash} from "./types";
+import {FullStash, PreviousLocations, StashDetails, Stasher, StasherResponse, StashList, UIShortStash} from "./types";
 import {KeyService} from "../key-service/key.service";
 
 @Injectable({providedIn: "root"})
@@ -44,6 +44,14 @@ export class StashService {
                 return r;
             },
         );
+    }
+
+    public async setDetails(date: string, details: StashDetails) {
+        const key = this.keySvc.getKey(date);
+        return fetch(`/api/stashes/${date}/location?key=${key}`, {
+            method: "PUT",
+            body: JSON.stringify(details),
+        });
     }
 
     public deleteStasher(date: string, key: string): Promise<void> {

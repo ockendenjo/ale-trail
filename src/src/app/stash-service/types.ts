@@ -36,14 +36,14 @@ export interface StashList {
     stashes: ShortStash[];
 }
 
-export interface FullUnlockedStash extends BaseStash {
+export interface FullUnlockedStash extends BaseStash, StashDetails {
     locked: false;
     image: string;
-    lat: number;
-    lon: number;
-    w3w: string;
-    description: string;
-    contents: string;
+    // lat: number;
+    // lon: number;
+    // w3w: string;
+    // description: string;
+    // contents: string;
 }
 
 export type FullStash = FullUnlockedStash | RandomTimedStash | TimedStash;
@@ -60,4 +60,12 @@ export interface StasherResponse {
 
 export interface PreviousLocations {
     locations: [number, number][];
+}
+
+export interface StashDetails {
+    lat: number;
+    lon: number;
+    w3w: string;
+    description: string;
+    contents: string;
 }

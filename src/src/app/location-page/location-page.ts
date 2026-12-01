@@ -7,6 +7,7 @@ import {PageState} from "../page-state";
 import {KeyService} from "../key-service/key.service";
 import {LiveStash} from "../live-stash/live-stash";
 import {FullUnlockedStash} from "../stash-service/types";
+import {StashService} from "../stash-service/stash.service";
 
 @Component({
     imports: [FormsModule, ReactiveFormsModule, NgClass, LiveStash],
@@ -27,6 +28,7 @@ export class LocationPage implements OnInit {
         ar: ActivatedRoute,
         private readonly formBuilder: FormBuilder,
         keySvc: KeyService,
+        private readonly stashSvc: StashService,
     ) {
         ar.params.pipe(take(1)).subscribe((x) => {
             this.date = x["date"];
@@ -34,8 +36,8 @@ export class LocationPage implements OnInit {
         });
 
         this.form = this.formBuilder.group({
-            lat: [undefined, Validators.required],
-            lon: [undefined, [Validators.required]],
+            lat: [undefined, [Validators.required, Validators.min(-90), Validators.max(90)]],
+            lon: [undefined, [Validators.required, Validators.max(180), Validators.min(-180)]],
             w3w: ["", [Validators.required]],
             description: ["", [Validators.required, Validators.maxLength(this.textareaMaxLen)]],
             contents: ["", [Validators.maxLength(this.textareaMaxLen)]],
@@ -60,12 +62,25 @@ export class LocationPage implements OnInit {
             });
     }
 
+    private getFormValue(): StashDetails {
+        const v = this.form.value as StashDetails;
+
+        return {
+            contents: v.contents.trim(),
+            description: v.description.trim(),
+            lat: v.lat,
+            lon: v.lon,
+            w3w: v.w3w.trim(),
+        };
+    }
+
     public submit(): void {
         this.pg.set({state: "SAVING"});
-        fetch(`/api/stashes/${this.date}/location?key=${this.key}`, {
-            method: "PUT",
-            body: JSON.stringify(this.form.value),
-        })
+
+        const details = this.getFormValue();
+
+        this.stashSvc
+            .setDetails(this.date, details)
             .then((r) => {
                 if (r.status === 204) {
                     this.pg.set({state: "SAVED"});
