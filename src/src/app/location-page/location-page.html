@@ -24,7 +24,8 @@
                                 class="text-blue-600"
                                 >geocachingtoolbox.com</a
                             >
-                            to convert W3W to coordinates.
+                            to convert W3W to coordinates. If coordinates in the correct format are pasted below, the
+                            lat/lon fields will be automagically updated.
                         </p>
 
                         <div class="mb-8">
@@ -50,6 +51,12 @@
                                 placeholder="Latitude (e.g. 55.94785)"
                                 formControlName="lat"
                             />
+                            @if (form.get("lat")?.touched && form.get("lat")?.hasError("required")) {
+                                <div class="valerr">Latitude is required</div>
+                            }
+                            @if (form.get("lat")?.hasError("min") || form.get("lat")?.hasError("max")) {
+                                <div class="valerr">Latitude outside acceptable range</div>
+                            }
                         </div>
 
                         <div>
@@ -62,6 +69,12 @@
                                 placeholder="Longitude (e.g. -3.16556)"
                                 formControlName="lon"
                             />
+                            @if (form.get("lon")?.touched && form.get("lon")?.hasError("required")) {
+                                <div class="valerr">Longitude is required</div>
+                            }
+                            @if (form.get("lon")?.hasError("min") || form.get("lon")?.hasError("max")) {
+                                <div class="valerr">Longitude outside acceptable range</div>
+                            }
                         </div>
 
                         <div class="mt-2">
