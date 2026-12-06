@@ -69,3 +69,15 @@ export interface StashDetails {
     description: string;
     contents: string;
 }
+
+export interface ReportFile {
+    reports: StashReport[];
+}
+
+export interface StashReport {
+    name: string;
+    dateTime: string;
+    beerLeft: boolean;
+    ciderLeft: boolean;
+    snacksLeft: boolean;
+}
