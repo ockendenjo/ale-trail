@@ -46,6 +46,11 @@ resource "aws_api_gateway_deployment" "main" {
       aws_api_gateway_integration.set_stasher_v2,
       aws_api_gateway_method.delete_stasher,
       aws_api_gateway_integration.delete_stasher,
+
+      # /stashes/{date}/reports
+      aws_api_gateway_resource.reports,
+      aws_api_gateway_method.put_stash_report,
+      aws_api_gateway_integration.put_stash_report,
     ]))
   }
 
@@ -93,5 +98,11 @@ resource "aws_api_gateway_resource" "location" {
 resource "aws_api_gateway_resource" "stasher_v2" {
   parent_id   = aws_api_gateway_resource.date.id
   path_part   = "stasherV2"
+  rest_api_id = aws_api_gateway_rest_api.main.id
+}
+
+resource "aws_api_gateway_resource" "reports" {
+  parent_id   = aws_api_gateway_resource.date.id
+  path_part   = "reports"
   rest_api_id = aws_api_gateway_rest_api.main.id
 }
