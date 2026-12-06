@@ -5,14 +5,12 @@
         <div>Loading...</div>
     }
     @case ("LOADED") {
-        @if(s.data.length) {
-
+        @if (s.data.length) {
         } @else {
             <div>None yet...</div>
         }
-
     }
-    @case("ERROR") {
+    @case ("ERROR") {
         <div>Error loading reports</div>
     }
 }
