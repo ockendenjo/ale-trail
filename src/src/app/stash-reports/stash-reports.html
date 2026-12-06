@@ -6,6 +6,12 @@
     }
     @case ("LOADED") {
         @if (s.data.length) {
+            @for (r of s.data; track $index) {
+                <div class="mt-1 mb-1">
+                    {{ r.dateTime | date: "dd MMM" }} at {{ r.dateTime | date: "HH:mm" }} - {{ r.name }} reported
+                    {{ contents(r) }} left
+                </div>
+            }
         } @else {
             <div class="mt-1 mb-1">None yet...</div>
         }
@@ -15,4 +21,4 @@
     }
 }
 
-<a class="link cursor-pointer mt-1 mb-1">Make a report</a>
+<a class="link cursor-pointer mt-1 mb-1" routerLink="report">Make a report</a>

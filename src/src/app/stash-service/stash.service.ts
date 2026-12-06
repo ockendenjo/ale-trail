@@ -73,7 +73,17 @@ export class StashService {
     public getStashReports(date: string): Promise<StashReport[]> {
         return fetch(`/api/stashes/${date}/reports`)
             .then((r) => r.json())
-            .then((j: ReportFile) => j.reports);
+            .then((j: ReportFile) => {
+                const a = j.reports;
+                a.sort((b, c) => {
+                    return b.dateTime > c.dateTime ? -1 : 1;
+                });
+                return a;
+            });
+    }
+
+    public logStashReport(date: string, report: StashReport) {
+        return fetch(`/api/stashes/${date}/reports`, {method: "PUT", body: JSON.stringify(report)});
     }
 
     private getRandomImage(): string {
