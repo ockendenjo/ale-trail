@@ -28,3 +28,8 @@
 .noimg {
     margin-left: 28px;
 }
+
+.report-highlight {
+    font-weight: bold;
+    color: orangered;
+}
