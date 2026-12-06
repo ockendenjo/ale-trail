@@ -1,6 +1,6 @@
-<p class="mt-1 mb-1">The stash is live. Go go go...</p>
-
-<p class="mt-1 mb-1">If you find the stash, please make a report using the link further down the page.</p>
+@if (showReports) {
+    <p class="mt-1 mb-1">If you find the stash, you MUST make a report using the link further down the page.</p>
+}
 
 <p class="mt-1 mb-1">Please remove any empty cans, bottles, wrappers, bags etc.</p>
 
@@ -16,7 +16,9 @@
     <p class="mt-1 mb-1">{{ stash.contents }}</p>
 }
 
-<app-stash-reports [date]="stash.date"></app-stash-reports>
+@if (showReports) {
+    <app-stash-reports [date]="stash.date"></app-stash-reports>
+}
 
 <h3 class="text-2xl font-bold mb-4 mt-2">Links</h3>
 

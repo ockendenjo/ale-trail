@@ -2,17 +2,17 @@
 @let s = st();
 @switch (s.state) {
     @case ("LOADING") {
-        <div>Loading...</div>
+        <div class="mt-1 mb-1">Loading...</div>
     }
     @case ("LOADED") {
         @if (s.data.length) {
         } @else {
-            <div>None yet...</div>
+            <div class="mt-1 mb-1">None yet...</div>
         }
     }
     @case ("ERROR") {
-        <div>Error loading reports</div>
+        <div class="mt-1 mb-1">Error loading reports</div>
     }
 }
 
-<a class="link cursor-pointer">Make a report</a>
+<a class="link cursor-pointer mt-1 mb-1">Make a report</a>

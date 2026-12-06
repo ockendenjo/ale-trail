@@ -11,6 +11,7 @@ import {StashReports} from "../stash-reports/stash-reports";
 })
 export class LiveStash {
     @Input({required: true}) stash!: FullUnlockedStash;
+    @Input() showReports: boolean = false;
 
     public getW3WAppUrl(stash: FullUnlockedStash): string {
         return `w3w://show?threewords=${stash.w3w}`;
