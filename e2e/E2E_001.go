@@ -464,6 +464,7 @@ var _ = TestCase("001", "Perform user actions on website", func() {
 			FillFormControlInput(t, page, "name", "JohnO")
 			assert.NoError(t, page.GetByTestId("beer-left").Click())
 			assert.NoError(t, page.GetByTestId("snacks-left").Click())
+			assert.NoError(t, page.GetByTestId("soft-left").Click())
 			SubmitForm(t, page)
 		})
 
@@ -482,6 +483,8 @@ var _ = TestCase("001", "Perform user actions on website", func() {
 			assert.True(t, r0.BeerLeft)
 			assert.False(t, r0.CiderLeft)
 			assert.True(t, r0.SnacksLeft)
+			assert.True(t, r0.SoftLeft)
+			assert.False(t, r0.OtherLeft)
 		})
 
 		g.It("should show 1 report", func() {

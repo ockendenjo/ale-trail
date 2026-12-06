@@ -37,6 +37,12 @@ export class StashReports implements OnInit {
         if (r.ciderLeft) {
             a.push("cider");
         }
+        if (r.softLeft) {
+            a.push("soft-drinks");
+        }
+        if (r.otherLeft) {
+            a.push("other-drinks");
+        }
         if (r.snacksLeft) {
             a.push("snacks");
         }
@@ -48,9 +54,9 @@ export class StashReports implements OnInit {
                 return a[0];
             case 2:
                 return a.join(" and ");
-            case 3:
-                return "beer, cider and snacks";
         }
-        return "FIXME";
+
+        const pop = a.pop();
+        return a.join(", ") + " and " + pop;
     }
 }
