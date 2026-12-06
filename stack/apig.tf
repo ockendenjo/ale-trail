@@ -51,6 +51,8 @@ resource "aws_api_gateway_deployment" "main" {
       aws_api_gateway_resource.reports,
       aws_api_gateway_method.put_stash_report,
       aws_api_gateway_integration.put_stash_report,
+      aws_api_gateway_method.list_stash_reports,
+      aws_api_gateway_integration.list_stash_reports,
     ]))
   }
 
