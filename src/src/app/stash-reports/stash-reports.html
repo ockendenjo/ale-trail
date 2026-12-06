@@ -2,22 +2,24 @@
 @let s = st();
 @switch (s.state) {
     @case ("LOADING") {
-        <div class="mt-1 mb-1">Loading...</div>
+        <div class="mt-1 mb-1" data-testid="reports-loading">Loading...</div>
     }
     @case ("LOADED") {
-        @if (s.data.length) {
-            @for (r of s.data; track $index) {
-                <div class="mt-1 mb-1">
-                    {{ r.dateTime | date: "dd MMM" }} at {{ r.dateTime | date: "HH:mm" }} - {{ r.name }} reported
-                    {{ contents(r) }} left
-                </div>
+        <div data-testid="reports-loaded">
+            @if (s.data.length) {
+                @for (r of s.data; track $index) {
+                    <div class="mt-1 mb-1">
+                        {{ r.dateTime | date: "dd MMM" }} at {{ r.dateTime | date: "HH:mm" }} - {{ r.name }} reported
+                        {{ contents(r) }} left
+                    </div>
+                }
+            } @else {
+                <div class="mt-1 mb-1" data-testid="reports-none">None yet...</div>
             }
-        } @else {
-            <div class="mt-1 mb-1">None yet...</div>
-        }
+        </div>
     }
     @case ("ERROR") {
-        <div class="mt-1 mb-1">Error loading reports</div>
+        <div class="mt-1 mb-1" data-testid="reports-error">Error loading reports</div>
     }
 }
 
