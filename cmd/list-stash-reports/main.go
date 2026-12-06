@@ -19,7 +19,7 @@ func main() {
 		h := &lambdaHandler{
 			reportClient: report.NewClient(s3Client, bucketName),
 		}
-		return apighandler.GetHandler(h.handle, http.StatusNoContent)
+		return apighandler.GetHandler(h.handle, http.StatusOK)
 	})
 }
 
