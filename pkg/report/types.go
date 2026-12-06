@@ -18,7 +18,9 @@ type Record struct {
 	Name       string `json:"name"`
 	DateTime   string `json:"dateTime"`
 	BeerLeft   bool   `json:"beerLeft"`
+	SoftLeft   bool   `json:"softLeft"`
 	CiderLeft  bool   `json:"ciderLeft"`
+	OtherLeft  bool   `json:"otherLeft"`
 	SnacksLeft bool   `json:"snacksLeft"`
 }
 

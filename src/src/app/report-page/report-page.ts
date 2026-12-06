@@ -37,6 +37,8 @@ export class ReportPage {
             time: [time, Validators.required],
             beerLeft: [false],
             ciderLeft: [false],
+            softLeft: [false],
+            otherLeft: [false],
             snacksLeft: [false],
         });
     }
@@ -50,6 +52,8 @@ export class ReportPage {
             name: v.name,
             dateTime: dateTime,
             beerLeft: v.beerLeft,
+            softLeft: v.softLeft,
+            otherLeft: v.otherLeft,
             ciderLeft: v.ciderLeft,
             snacksLeft: v.snacksLeft,
         };

@@ -78,6 +78,8 @@ export interface StashReport {
     name: string;
     dateTime: string;
     beerLeft: boolean;
+    softLeft: boolean;
+    otherLeft: boolean;
     ciderLeft: boolean;
     snacksLeft: boolean;
 }
