@@ -1,0 +1,68 @@
+<div class="m-4">
+    <h1 class="text-4xl font-bold mb-4">Stash Report</h1>
+
+    @switch (st()) {
+        @case ("READY") {
+            <form [formGroup]="reportForm" (submit)="submit()">
+                <div class="mb-2">
+                    <label class="input-label" for="name">Your name</label>
+                    <input type="text" id="name" class="input-txt" placeholder="Name" formControlName="name" />
+                </div>
+
+                <div class="mb-2">
+                    <label class="input-label" for="date">Date of visit</label>
+                    <input type="date" id="date" class="input-txt" placeholder="Date of visit" formControlName="date" />
+                </div>
+
+                <div class="mb-4">
+                    <label class="input-label" for="time">Time of visit</label>
+                    <input type="time" id="time" class="input-txt" placeholder="Time of visit" formControlName="time" />
+                </div>
+
+                <div class="mb-4">
+                    <input class="mr-4" type="checkbox" id="beer" formControlName="beerLeft" data-testid="beer-left" />
+                    <label for="beer">Beer left</label>
+                </div>
+
+                <div class="mb-4">
+                    <input
+                        class="mr-4"
+                        type="checkbox"
+                        id="cider"
+                        formControlName="ciderLeft"
+                        data-testid="cider-left"
+                    />
+                    <label for="cider">Cider left</label>
+                </div>
+
+                <div class="mb-2">
+                    <input
+                        class="mr-4"
+                        type="checkbox"
+                        id="snacks"
+                        formControlName="snacksLeft"
+                        data-testid="snacks-left"
+                    />
+                    <label for="snacks">Snacks left</label>
+                </div>
+
+                <div class="mt-4">
+                    <button
+                        class="input-button"
+                        type="submit"
+                        [disabled]="reportForm.invalid"
+                        [ngClass]="{'cursor-not-allowed bg-gray-300': reportForm.invalid}"
+                    >
+                        Submit
+                    </button>
+                </div>
+            </form>
+        }
+        @case ("SAVING") {
+            <div>Saving...</div>
+        }
+        @case ("ERROR") {
+            <div>Error saving report</div>
+        }
+    }
+</div>

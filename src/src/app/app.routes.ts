@@ -6,6 +6,7 @@ import {inject} from "@angular/core";
 import {KeyService} from "./key-service/key.service";
 import {LocationPage} from "./location-page/location-page";
 import {PreviousLocationsPage} from "./previous-locations-page/previous-locations-page.component";
+import {ReportPage} from "./report-page/report-page";
 
 const hasKey: CanActivateFn = (route) => {
     const date = route.params["date"] || "";
@@ -41,6 +42,7 @@ export const routes: Routes = [
     {path: "", component: HomePage, pathMatch: "full"},
     {path: "previous-locations", component: PreviousLocationsPage},
     {path: ":date", component: StashPage, pathMatch: "full"},
+    {path: ":date/report", component: ReportPage},
     {path: ":date/stasher", component: StasherPage, canActivate: [interceptKey]},
     {path: ":date/location", component: LocationPage, canActivate: [hasKey]},
     {path: "**", redirectTo: ""},

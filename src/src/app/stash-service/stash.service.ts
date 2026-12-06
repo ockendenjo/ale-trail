@@ -1,5 +1,15 @@
 import {Injectable} from "@angular/core";
-import {FullStash, PreviousLocations, StashDetails, Stasher, StasherResponse, StashList, UIShortStash} from "./types";
+import {
+    FullStash,
+    PreviousLocations,
+    ReportFile,
+    StashReport,
+    StashDetails,
+    Stasher,
+    StasherResponse,
+    StashList,
+    UIShortStash,
+} from "./types";
 import {KeyService} from "../key-service/key.service";
 
 @Injectable({providedIn: "root"})
@@ -58,6 +68,22 @@ export class StashService {
         return fetch(`/api/stashes/${date}/stasherV2?key=${key}`, {method: "DELETE"}).then(() => {
             this.keySvc.removeKey(date);
         });
+    }
+
+    public getStashReports(date: string): Promise<StashReport[]> {
+        return fetch(`/api/stashes/${date}/reports`)
+            .then((r) => r.json())
+            .then((j: ReportFile) => {
+                const a = j.reports;
+                a.sort((b, c) => {
+                    return b.dateTime > c.dateTime ? -1 : 1;
+                });
+                return a;
+            });
+    }
+
+    public logStashReport(date: string, report: StashReport) {
+        return fetch(`/api/stashes/${date}/reports`, {method: "PUT", body: JSON.stringify(report)});
     }
 
     private getRandomImage(): string {

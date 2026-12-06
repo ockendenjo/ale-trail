@@ -8,14 +8,18 @@ import (
 	"github.com/failsafe-go/failsafe-go"
 	"github.com/failsafe-go/failsafe-go/retrypolicy"
 	"github.com/ockendenjo/ale-trail/pkg/data"
+	"github.com/ockendenjo/ale-trail/pkg/report"
 	"github.com/ockendenjo/handler"
 	g "github.com/onsi/ginkgo/v2"
 	"github.com/stretchr/testify/assert"
 )
 
 type LogHelper struct {
-	t          g.FullGinkgoTInterface
-	dataClient data.Client
+	t            g.FullGinkgoTInterface
+	dataClient   data.Client
+	s3Client     *s3.Client
+	bucketName   string
+	reportClient report.Client
 }
 
 func NewLogHelper(t g.FullGinkgoTInterface) *LogHelper {
@@ -23,11 +27,31 @@ func NewLogHelper(t g.FullGinkgoTInterface) *LogHelper {
 	assert.NoError(t, err)
 
 	s3Client := s3.NewFromConfig(awsConfig)
-	dataClient := data.NewClient(s3Client, handler.MustGetEnv("DATA_BUCKET"))
+	bucketName := handler.MustGetEnv("DATA_BUCKET")
+	dataClient := data.NewClient(s3Client, bucketName)
+	reportClient := report.NewClient(s3Client, bucketName)
 
 	return &LogHelper{
-		t:          t,
-		dataClient: dataClient,
+		t:            t,
+		dataClient:   dataClient,
+		reportClient: reportClient,
+		s3Client:     s3Client,
+		bucketName:   bucketName,
+	}
+}
+
+func (h *LogHelper) ClearS3Bucket() {
+	res, err := h.s3Client.ListObjectsV2(h.t.Context(), &s3.ListObjectsV2Input{
+		Bucket: &h.bucketName,
+	})
+	assert.NoError(h.t, err)
+
+	for _, content := range res.Contents {
+		_, err = h.s3Client.DeleteObject(h.t.Context(), &s3.DeleteObjectInput{
+			Bucket: &h.bucketName,
+			Key:    content.Key,
+		})
+		assert.NoError(h.t, err)
 	}
 }
 
@@ -47,6 +71,24 @@ func (h *LogHelper) AwaitDataFile(p func(*data.File) bool) *data.File {
 
 	getFile := func() (*data.File, error) {
 		fileWithETag, err := h.dataClient.GetDataFile(h.t.Context())
+		if err != nil {
+			return nil, err
+		}
+		return fileWithETag.File, nil
+	}
+
+	policy := retryWithPredicate(p)
+
+	file, err := failsafe.With(policy).Get(getFile)
+
+	assert.NoError(h.t, err)
+	return file
+}
+
+func (h *LogHelper) AwaitReportFile(date string, p func(*report.File) bool) *report.File {
+
+	getFile := func() (*report.File, error) {
+		fileWithETag, err := h.reportClient.GetReportFile(h.t.Context(), date)
 		if err != nil {
 			return nil, err
 		}

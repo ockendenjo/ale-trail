@@ -6,6 +6,7 @@ import (
 	"github.com/mxschmitt/playwright-go"
 	"github.com/ockendenjo/ale-trail/pkg/data"
 	"github.com/ockendenjo/ale-trail/pkg/generator"
+	"github.com/ockendenjo/ale-trail/pkg/report"
 	"github.com/ockendenjo/handler"
 	g "github.com/onsi/ginkgo/v2"
 	"github.com/stretchr/testify/assert"
@@ -30,6 +31,10 @@ var _ = TestCase("001", "Perform user actions on website", func() {
 	})
 
 	g.Context("reset data file", func() {
+		g.It("should clear S3 bucket", func() {
+			lh.ClearS3Bucket()
+		})
+
 		g.It("should upload data into S3", func() {
 			now = time.Now()
 			tm := now.AddDate(0, 0, -3)
@@ -429,6 +434,61 @@ var _ = TestCase("001", "Perform user actions on website", func() {
 
 		g.It("should display multi stash map", func() {
 			AwaitVisibleByTestID(t, page, "multi-stash-map")
+		})
+	})
+
+	g.Context("make a report about a stash", func() {
+		var dateStr string
+
+		g.BeforeAll(func() {
+			dateStr = now.AddDate(0, 0, -1).Format(time.DateOnly)
+		})
+
+		g.It("should go to stash page", func() {
+			urlPath := dateStr
+			NavigateTo(t, page, urlPath)
+		})
+
+		g.It("should should show no reports", func() {
+			AwaitVisibleByTestID(t, page, "reports-loaded")
+			AwaitVisibleByTestID(t, page, "reports-none")
+		})
+
+		g.It("should click link to make new report", func() {
+			err := page.GetByTestId("reports-new").Click()
+			assert.NoError(t, err)
+			AwaitURL(t, page, dateStr+"/report")
+		})
+
+		g.It("should fill form", func() {
+			FillFormControlInput(t, page, "name", "JohnO")
+			assert.NoError(t, page.GetByTestId("beer-left").Click())
+			assert.NoError(t, page.GetByTestId("snacks-left").Click())
+			SubmitForm(t, page)
+		})
+
+		g.It("should go to the stash page", func() {
+			AwaitURL(t, page, dateStr)
+		})
+
+		g.It("should have written report to data file", func() {
+			file := lh.AwaitReportFile(dateStr, func(file *report.File) bool {
+				return len(file.Reports) == 1
+			})
+
+			r0 := file.Reports[0]
+
+			assert.Equal(t, "JohnO", r0.Name)
+			assert.True(t, r0.BeerLeft)
+			assert.False(t, r0.CiderLeft)
+			assert.True(t, r0.SnacksLeft)
+		})
+
+		g.It("should show 1 report", func() {
+			AwaitVisibleByTestID(t, page, "reports-loaded")
+			count, err := page.Locator(".stash-report").Count()
+			assert.NoError(t, err)
+			assert.Equal(t, 1, count)
 		})
 	})
 })
