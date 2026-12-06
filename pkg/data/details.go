@@ -11,6 +11,7 @@ type Details struct {
 	Lat         float64 `json:"lat"`
 	Lon         float64 `json:"lon"`
 	W3W         string  `json:"w3w"`
+	Removed     bool    `json:"removed"`
 }
 
 const textAreaMaxLen = 500
