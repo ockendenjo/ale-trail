@@ -38,7 +38,7 @@ resource "aws_lambda_permission" "list_stash_reports" {
 }
 
 module "iam_s3_list_stash_reports" {
-  source      = "github.com/ockendenjo/tfmods//iam-s3"
-  bucket_arn  = aws_s3_bucket.data.arn
-  role_id     = module.lambda_list_stash_reports.role_id
+  source     = "github.com/ockendenjo/tfmods//iam-s3"
+  bucket_arn = aws_s3_bucket.data.arn
+  role_id    = module.lambda_list_stash_reports.role_id
 }
