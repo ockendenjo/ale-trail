@@ -11,7 +11,7 @@ type FileWithETag struct {
 }
 
 type File struct {
-	Reports []*Record
+	Reports []*Record `json:"reports"`
 }
 
 type Record struct {
