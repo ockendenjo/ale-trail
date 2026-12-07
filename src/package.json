@@ -28,7 +28,7 @@
         "@angular/cli": "^22.2.5",
         "@angular/compiler-cli": "^22.2.4",
         "@tailwindcss/postcss": "^4.1.12",
-        "knip": "^6.41.0",
+        "knip": "6.44.2",
         "oxfmt": "^0.82.0",
         "oxlint": "^1.97.0",
         "postcss": "^8.5.3",
