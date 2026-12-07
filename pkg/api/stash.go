@@ -44,7 +44,7 @@ func GetStash(data *data.Stash, fullMode bool) *Stash {
 
 	if locked {
 		stash.HostNeeded = new(data.Stasher == nil)
-		if data.ReleaseType == "TIMED" && data.IsToday() {
+		if data.ReleaseType == "TIMED" && data.IsToday() && data.Details != nil {
 			stash.ReleaseTime = &data.ReleaseTime
 		}
 	} else {
