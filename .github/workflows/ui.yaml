@@ -48,7 +48,7 @@ jobs:
 
       - name: Check linting
         working-directory: src
-        run: npx eslint
+        run: npx oxlint
 
       - name: Write build info JS
         shell: bash
