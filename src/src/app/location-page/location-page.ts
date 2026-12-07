@@ -54,7 +54,16 @@ export class LocationPage implements OnInit {
                 if (j.lon === 0) {
                     j.lon = null as unknown as number;
                 }
-                this.form.setValue(j);
+
+                const nrs: NonRemovedStash = {
+                    contents: j.contents,
+                    description: j.description,
+                    lat: j.lat,
+                    lon: j.lon,
+                    w3w: j.w3w,
+                };
+
+                this.form.setValue(nrs);
                 this.pg.set({state: "LOADED", data: undefined});
             })
             .catch((e) => {
@@ -62,8 +71,8 @@ export class LocationPage implements OnInit {
             });
     }
 
-    private getFormValue(): StashDetails {
-        const v = this.form.value as StashDetails;
+    private getFormValue(): NonRemovedStash {
+        const v = this.form.value as NonRemovedStash;
 
         return {
             contents: v.contents.trim(),
@@ -146,7 +155,10 @@ interface StashDetails {
     w3w: string;
     description: string;
     contents: string;
+    removed: boolean;
 }
+
+type NonRemovedStash = Omit<StashDetails, "removed">;
 
 function parseDm(input: string): number {
     const match = input.trim().match(/^([NSWE])\s*(\d{1,3})[°\s]+(\d+(?:\.\d+)?)['′\s]*$/);
