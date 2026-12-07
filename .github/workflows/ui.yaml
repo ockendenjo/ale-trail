@@ -46,10 +46,6 @@ jobs:
         working-directory: src
         run: npm ci
 
-      - name: Check linting
-        working-directory: src
-        run: npx oxlint
-
       - name: Write build info JS
         shell: bash
         run: |

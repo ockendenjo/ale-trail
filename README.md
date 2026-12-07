@@ -26,7 +26,7 @@ requires: format-tf, format-ng
 directory: src
 
 ```shell
-npx prettier --write .
+npm run format
 ```
 
 ### format-tf
