@@ -94,6 +94,10 @@ func (h *lambdaHandler) sendTopicMessage(ctx *handler.Context, message string) e
 }
 
 func (h *lambdaHandler) sendEmail(ctx *handler.Context, toAddr, subject, message string) error {
+	if h.awsEnv == "dev" {
+		subject = "[dev] " + subject
+	}
+
 	_, err := h.sesClient.SendEmail(ctx, &ses.SendEmailInput{
 		Destination: &sesTypes.Destination{
 			ToAddresses: []string{toAddr},
