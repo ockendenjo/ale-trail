@@ -1,38 +1,38 @@
 {
-  "name": "ale-trail",
-  "version": "0.0.0",
-  "scripts": {
-    "format": "oxfmt .",
-    "ng": "ng",
-    "lint": "oxlint",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development"
-  },
-  "private": true,
-  "packageManager": "npm@11.12.1",
-  "dependencies": {
-    "@angular/common": "^22.3.4",
-    "@angular/compiler": "^22.3.4",
-    "@angular/core": "^22.3.4",
-    "@angular/forms": "^22.3.4",
-    "@angular/platform-browser": "^22.3.4",
-    "@angular/router": "^22.3.4",
-    "@angular/service-worker": "^22.3.4",
-    "ol": "^10.11.0",
-    "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
-  },
-  "devDependencies": {
-    "@angular/build": "^22.3.2",
-    "@angular/cli": "^22.3.2",
-    "@angular/compiler-cli": "^22.3.4",
-    "@tailwindcss/postcss": "^4.1.12",
-    "knip": "6.44.2",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "postcss": "^8.5.3",
-    "tailwindcss": "^4.1.12",
-    "typescript": "~6.0.2"
-  }
+    "name": "ale-trail",
+    "version": "0.0.0",
+    "scripts": {
+        "format": "oxfmt .",
+        "ng": "ng",
+        "lint": "oxlint",
+        "start": "ng serve",
+        "build": "ng build",
+        "watch": "ng build --watch --configuration development"
+    },
+    "private": true,
+    "packageManager": "npm@11.12.1",
+    "dependencies": {
+        "@angular/common": "^22.3.4",
+        "@angular/compiler": "^22.3.4",
+        "@angular/core": "^22.3.4",
+        "@angular/forms": "^22.3.4",
+        "@angular/platform-browser": "^22.3.4",
+        "@angular/router": "^22.3.4",
+        "@angular/service-worker": "^22.3.4",
+        "ol": "^10.11.0",
+        "rxjs": "~7.8.0",
+        "tslib": "^2.3.0"
+    },
+    "devDependencies": {
+        "@angular/build": "^22.3.2",
+        "@angular/cli": "^22.3.2",
+        "@angular/compiler-cli": "^22.3.4",
+        "@tailwindcss/postcss": "^4.1.12",
+        "knip": "6.44.2",
+        "oxfmt": "^0.82.0",
+        "oxlint": "^1.97.0",
+        "postcss": "^8.5.3",
+        "tailwindcss": "^4.1.12",
+        "typescript": "~6.0.2"
+    }
 }
